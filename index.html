@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a120e">
+<title>iQra — Свет Корана</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08100c; --bg-2:#0d1913;
+  --card:#112219; --card-2:#15291e;
+  --green:#1f3d2b; --green-light:#2a5138;
+  --gold:#d4af6a; --gold-light:#f3dfa8; --gold-dark:#9c7a3c;
+  --cream:#f5ecd8; --text:#e8e2d3; --muted:#8fa095;
+  --border:rgba(212,175,106,.25);
+  --border-soft:rgba(212,175,106,.14);
+  --arabic-size:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:'Inter',sans-serif; background:var(--bg); color:var(--text);
+  overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+.app{
+  max-width:480px; margin:0 auto; min-height:100vh; position:relative;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
+  padding-bottom:88px; overflow:hidden;
+}
+.screen{display:none; animation:fadeIn .35s ease; padding-bottom:20px;}
+.screen.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* HERO */
+.hero{position:relative; height:300px; overflow:hidden; border-bottom:1px solid var(--border);}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(8,16,12,.35) 0%, rgba(8,16,12,.85) 70%, var(--bg) 100%),
+    url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;
+}
+.hero-top{
+  position:relative;z-index:2; display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;
+}
+.hero-logo{display:flex;align-items:center;gap:8px;}
+.hero-logo .book{font-size:24px;}
+.hero-logo .name{
+  font-family:'Cormorant Garamond',serif; font-size:26px;font-weight:700;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold) 60%,var(--gold-dark));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:2px;
+}
+.menu-btn{
+  background:rgba(0,0,0,.35);border:1px solid var(--border);
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold-light);font-size:18px;cursor:pointer;
+}
+.hero-content{position:relative;z-index:2; text-align:center;padding:8px 20px 0;}
+.user-photo{
+  width:86px;height:86px;border-radius:50%;
+  margin:0 auto 8px;
+  background:linear-gradient(135deg,var(--green-light),var(--green));
+  border:3px solid var(--gold);
+  box-shadow:0 6px 20px rgba(0,0,0,.5), 0 0 0 4px rgba(212,175,106,.15);
+  overflow:hidden; display:flex;align-items:center;justify-content:center;
+  font-size:40px; cursor:pointer;
+  background-size:cover; background-position:center;
+}
+
+/* ХАДИС */
+.hadith-card{
+  margin:-30px 18px 0; position:relative;z-index:3;
+  background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid var(--border); border-radius:18px;
+  padding:18px 18px 18px 22px;
+  box-shadow:0 12px 30px rgba(0,0,0,.5); text-align:center;
+}
+.hadith-card::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;
+  background:linear-gradient(180deg,var(--gold-light),var(--gold-dark));
+  border-radius:2px;
+}
+.hadith-text{font-size:13.5px;line-height:1.6;color:var(--cream);font-style:italic;margin-bottom:8px;}
+.hadith-source{font-size:11px;color:var(--gold);letter-spacing:.5px;}
+
+/* КНОПКИ */
+.btn-primary{
+  margin:18px; display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-dark));
+  color:#1a1612;border:none;border-radius:50px;
+  padding:16px 22px;font-size:16px;font-weight:700;
+  font-family:'Cormorant Garamond',serif;letter-spacing:1px;
+  box-shadow:0 8px 24px rgba(212,175,106,.35), inset 0 1px 0 rgba(255,255,255,.4);
+  cursor:pointer; width:calc(100% - 36px);
+  transition:transform .2s;
+}
+.btn-primary:active{transform:scale(.97);}
+.btn-ghost{
+  background:rgba(212,175,106,.08);color:var(--gold-light);
+  border:1px solid rgba(212,175,106,.4);
+  padding:9px 13px;border-radius:10px;cursor:pointer;
+  font-size:12px;font-weight:500;transition:.2s;
+}
+.btn-ghost:hover{background:rgba(212,175,106,.2);}
+.btn-ghost.active{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#1a1612;}
+
+/* ПЛИТКИ */
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 18px;}
+.quick-tile{
+  background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid var(--border-soft); border-radius:14px;
+  padding:12px 6px; display:flex;flex-direction:column;align-items:center;gap:6px;
+  cursor:pointer;transition:.2s;
+}
+.quick-tile:active{transform:scale(.95);}
+.quick-tile .icon{font-size:22px;}
+.quick-tile .label{font-size:10.5px;color:var(--cream);opacity:.85;text-align:center;}
+
+/* НИЖНЯЯ НАВИГАЦИЯ */
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  max-width:480px;width:100%; display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(8,16,12,.96); backdrop-filter:blur(18px);
+  border-top:1px solid var(--border);
+  padding:8px 0 calc(8px + env(safe-area-inset-bottom)); z-index:100;
+}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;color:var(--muted);
+  font-size:10px;cursor:pointer;padding:4px 0;
+  font-family:'Inter',sans-serif; transition:.2s;
+}
+.nav-item .nav-icon{font-size:18px;}
+.nav-item.active{color:var(--gold-light);}
+.nav-item.active .nav-icon{filter:drop-shadow(0 0 8px rgba(212,175,106,.6));}
+
+/* ВЕРХНЯЯ ПАНЕЛЬ */
+.top-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 14px; border-bottom:1px solid var(--border-soft);
+  background:rgba(13,25,19,.8); backdrop-filter:blur(12px);
+  position:sticky;top:0;z-index:20; flex-wrap:wrap;
+}
+.back-btn{background:none;border:none;color:var(--gold-light);font-size:22px;cursor:pointer;padding:4px 6px;}
+.top-bar h2{
+  flex:1; min-width:100px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;font-weight:700;color:var(--gold-light);
+  letter-spacing:.5px;
+}
+.surah-select{
+  background:rgba(0,0,0,.3);color:var(--gold-light);
+  border:1px solid var(--border);border-radius:10px;
+  padding:6px 8px;font-size:12px;outline:none;max-width:150px;
+}
+
+/* ЭКРАН ЧТЕНИЯ */
+.parchment{
+  margin:14px 14px 0;
+  background:linear-gradient(180deg, rgba(245,236,216,.97), rgba(230,216,185,.95));
+  border-radius:16px; padding:24px 18px; color:#2a2418;
+  position:relative; box-shadow:0 16px 40px rgba(0,0,0,.55);
+  border:1px solid rgba(212,175,106,.5);
+}
+.parchment::before{
+  content:"";position:absolute;inset:8px;
+  border:1px solid rgba(156,122,60,.35);border-radius:10px;
+  pointer-events:none;
+}
+.parchment .ornament-top{text-align:center;color:#7a5d28;font-size:16px;margin-bottom:4px;}
+.parchment h3{text-align:center;font-family:'Amiri',serif;font-size:24px;color:#3a2e18;margin-bottom:2px;}
+.parchment .sub{text-align:center;font-size:11px;color:#6b5a3a;margin-bottom:14px;}
+.ayah-read{
+  display:flex; align-items:flex-start; gap:8px;
+  padding:8px 0; direction:rtl; border-bottom:1px dashed rgba(156,122,60,.15);
+}
+.ayah-read:last-child{border-bottom:none;}
+.ayah-read .num{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;
+  border:1px solid #9c7a3c;color:#5a4620;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-family:'Inter',sans-serif;
+  background:rgba(212,175,106,.2);
+}
+.ayah-read .text{
+  flex:1;font-family:'Amiri',serif;
+  font-size:var(--arabic-size);line-height:1.9;
+  color:#2a2418;text-align:right;
+}
+.ayah-read .ayah-actions{
+  display:flex;gap:6px;justify-content:flex-end;margin-top:6px;direction:ltr;
+}
+.ayah-read .act-btn{
+  background:rgba(212,175,106,.18);border:1px solid #9c7a3c;
+  color:#5a4620;border-radius:8px;padding:4px 9px;
+  font-size:11px;cursor:pointer;
+}
+.ayah-read .act-btn.fav{background:#d4af6a;color:#1a1612;font-weight:600;}
+.ayah-read .act-btn.learned{background:#3a9d5c;color:#fff;border-color:#3a9d5c;}
+
+/* ТАФСИР */
+.tafsir-box{
+  margin:8px 0 0; padding:10px 12px;
+  background:rgba(0,0,0,.25); border-radius:10px;
+  border-left:3px solid var(--gold);
+  font-size:12.5px; line-height:1.6; color:#c9bfae;
+  direction:ltr; text-align:left;
+}
+.tafsir-box strong{color:var(--gold-light);display:block;margin-bottom:4px;}
+
+/* АУДИО-СТРИП */
+.audio-strip{
+  display:flex;align-items:center;gap:10px;
+  margin:14px 14px 0; background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid var(--border); border-radius:14px; padding:10px 14px;
+}
+.audio-strip .play-round{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));
+  color:#1a1612;border:none;font-size:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.audio-strip .time{font-size:11px;color:var(--cream);opacity:.8;min-width:74px;}
+.audio-strip .progress-line{
+  flex:1;height:4px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden;
+}
+.audio-strip .progress-line div{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .2s;}
+
+/* ЭКРАН ЧТЕЦОВ */
+.reciter-list{padding:14px 16px;display:flex;flex-direction:column;gap:10px;}
+.reciter{
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid var(--border-soft); border-radius:14px;
+  padding:10px 12px; cursor:pointer;transition:.2s;
+}
+.reciter:active{transform:scale(.98);}
+.reciter.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;}
+.reciter .avatar{
+  width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green-light),var(--green));
+  border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.reciter .info{flex:1;min-width:0;}
+.reciter .name{font-size:14px;font-weight:600;color:var(--cream);}
+.reciter .country{font-size:11px;color:var(--muted);}
+.reciter .play-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(212,175,106,.15);border:1px solid var(--gold);
+  color:var(--gold-light);font-size:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.reciter.active .play-btn{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#1a1612;}
+
+/* СУРЫ ДЛЯ АУДИО */
+.surah-audio-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  padding:14px 16px;
+}
+.surah-audio-item{
+  background:var(--card);border:1px solid var(--border-soft);
+  border-radius:12px;padding:10px 6px;text-align:center;
+  cursor:pointer;transition:.2s;
+}
+.surah-audio-item:active{transform:scale(.95);}
+.surah-audio-item .num{font-size:11px;color:var(--gold);font-weight:600;}
+.surah-audio-item .name{font-size:11px;color:var(--cream);margin-top:2px;}
+
+/* ИЗБРАННЫЕ */
+.fav-list{padding:14px 16px;display:flex;flex-direction:column;gap:10px;}
+.fav-card{
+  background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid var(--border-soft); border-radius:14px; padding:14px;
+}
+.fav-card .fav-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.fav-card .fav-num{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--gold);background:rgba(212,175,106,.12);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold-light);font-size:13px;font-weight:600;flex-shrink:0;
+}
+.fav-card .fav-title{font-size:13px;color:var(--gold-light);font-weight:600;flex:1;}
+.fav-card .fav-bookmark{color:var(--gold);font-size:16px;cursor:pointer;background:none;border:none;}
+.fav-card .fav-arabic{
+  font-family:'Amiri',serif;font-size:20px;direction:rtl;text-align:right;
+  color:var(--cream);line-height:1.8;margin-bottom:6px;
+}
+.fav-card .fav-trans{font-size:12.5px;color:#c9bfae;line-height:1.6;}
+
+/* ЗАУЧИВАНИЕ */
+.hifz-wrap{padding:14px 16px;display:flex;flex-direction:column;gap:14px;}
+.hifz-card{
+  background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid var(--border-soft); border-radius:16px; padding:16px;
+}
+.hifz-card .goal-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.hifz-card .goal-icon{
+  width:40px;height:40px;border-radius:12px;
+  background:rgba(212,175,106,.15);border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.hifz-card .goal-text{flex:1;}
+.hifz-card .goal-text b{font-size:14px;color:var(--gold-light);display:block;}
+.hifz-card .goal-text span{font-size:12px;color:var(--muted);}
+.progress-bar{height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;}
+.progress-bar div{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));border-radius:4px;transition:width .4s;}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;}
+.setting-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 0;border-top:1px solid var(--border-soft);font-size:13px;color:var(--cream);
+}
+.setting-row .counter{display:flex;align-items:center;gap:10px;}
+.counter button{
+  width:26px;height:26px;border-radius:8px;
+  background:rgba(212,175,106,.15);border:1px solid var(--border);
+  color:var(--gold-light);font-size:14px;cursor:pointer;
+}
+.counter span{min-width:20px;text-align:center;color:var(--gold-light);font-weight:600;}
+
+/* ПРОГРЕСС */
+.progress-wrap{padding:14px 16px;display:flex;flex-direction:column;gap:14px;}
+.stat-card{
+  background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid var(--border-soft); border-radius:16px; padding:18px;
+  display:flex;align-items:center;gap:18px;
+}
+.ring{
+  width:110px;height:110px;border-radius:50%;
+  background:conic-gradient(var(--gold) 0% var(--ring-pct,0%), rgba(255,255,255,.08) var(--ring-pct,0%) 100%);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;
+}
+.ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card);}
+.ring span{position:relative;z-index:1;font-size:22px;font-weight:700;color:var(--gold-light);}
+.stat-info{flex:1;}
+.stat-info .label{font-size:12px;color:var(--muted);margin-bottom:6px;}
+.stat-info .big{font-size:20px;font-weight:700;color:var(--gold-light);}
+.stat-info .sub{font-size:11px;color:var(--muted);margin-top:2px;}
+
+.goal-card{
+  background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid var(--border-soft); border-radius:16px; padding:16px;
+}
+.goal-card .title{font-size:13px;color:var(--gold-light);font-weight:600;margin-bottom:10px;}
+.goal-card .status{font-size:12px;color:var(--cream);margin-top:8px;display:flex;justify-content:space-between;}
+.goal-card .status b{color:#6fcf8a;}
+.stat-list{display:flex;flex-direction:column;gap:8px;}
+.stat-row{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--card);border:1px solid var(--border-soft);
+  border-radius:12px;padding:12px 14px;font-size:13px;color:var(--cream);
+}
+.stat-row .left{display:flex;align-items:center;gap:10px;}
+.stat-row .left .ic{font-size:16px;}
+.stat-row .val{color:var(--gold-light);font-weight:600;}
+
+/* ПРОФИЛЬ */
+.profile-wrap{padding:14px 16px;display:flex;flex-direction:column;gap:14px;}
+.profile-card{
+  background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid var(--border-soft); border-radius:16px; padding:20px;
+  text-align:center;
+}
+.profile-avatar{
+  width:80px;height:80px;border-radius:50%;margin:0 auto 12px;
+  background:linear-gradient(135deg,var(--green-light),var(--green));
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;
+}
+.profile-name{font-size:18px;font-weight:700;color:var(--gold-light);}
+.profile-status{font-size:12px;color:var(--muted);margin-top:4px;}
+.profile-form{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+.profile-form input{
+  background:rgba(0,0,0,.4);border:1px solid var(--border);
+  color:var(--cream);padding:12px 14px;border-radius:10px;
+  font-size:14px;outline:none;
+}
+.profile-form input:focus{border-color:var(--gold);}
+.profile-form button{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));
+  color:#1a1612;border:none;border-radius:10px;
+  padding:12px;font-size:14px;font-weight:600;cursor:pointer;
+}
+
+/* ГЛОБАЛЬНЫЙ ПЛЕЕР */
+.global-player{
+  position:fixed;bottom:76px;left:50%;transform:translateX(-50%);
+  max-width:456px;width:calc(100% - 24px);
+  background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid var(--border); border-radius:16px; padding:10px 14px;
+  display:none;align-items:center;gap:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,.6); z-index:95;
+}
+.global-player.show{display:flex;}
+.global-player .gp-icon{font-size:18px;}
+.global-player .gp-info{flex:1;min-width:0;}
+.global-player .gp-title{font-size:12.5px;font-weight:600;color:var(--cream);}
+.global-player .gp-sub{font-size:11px;color:var(--muted);}
+.global-player button{background:none;border:none;color:var(--gold-light);font-size:18px;cursor:pointer;}
+
+/* Загрузка */
+.spinner{
+  width:30px;height:30px;border-radius:50%;
+  border:3px solid rgba(212,175,106,.2);border-top-color:var(--gold);
+  animation:spin 1s linear infinite;margin:20px auto;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:20px;}
+
+@media(max-width:380px){
+  .quick-tile .label{font-size:9.5px;}
+  .surah-audio-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ГЛАВНАЯ -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-top">
+        <div class="hero-logo"><span class="book">📖</span><span class="name">IQRA</span></div>
+        <button class="menu-btn" onclick="switchScreen('profile')">☰</button>
+      </div>
+      <div class="hero-content">
+        <div class="user-photo" id="userPhoto" onclick="document.getElementById('photoInput').click()">👤</div>
+        <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(event)">
+      </div>
+    </div>
+
+    <div class="hadith-card">
+      <div class="hadith-text">«Лучшие из вас тот, кто выучил Коран и обучает ему других».</div>
+      <div class="hadith-source">(Бухари, Муслим)</div>
+    </div>
+
+    <button class="btn-primary" onclick="openReader(1)">
+      <span>📖</span> Начать чтение <span style="margin-left:auto;">›</span>
+    </button>
+
+    <div class="quick-grid">
+      <div class="quick-tile" onclick="switchScreen('hifz')"><span class="icon">🎓</span><span class="label">Заучивание</span></div>
+      <div class="quick-tile" onclick="switchScreen('favorites')"><span class="icon">⭐</span><span class="label">Избранные</span></div>
+      <div class="quick-tile" onclick="switchScreen('reciters')"><span class="icon">🎧</span><span class="label">Чтецы</span></div>
+      <div class="quick-tile" onclick="openReader(1)"><span class="icon">📚</span><span class="label">Чтение</span></div>
+    </div>
+  </section>
+
+  <!-- ЧТЕНИЕ -->
+  <section class="screen" id="screen-reader">
+    <div class="top-bar">
+      <button class="back-btn" onclick="switchScreen('home')">‹</button>
+      <h2 id="readerTitle">Чтение</h2>
+      <select class="surah-select" id="surahSelect" onchange="openReader(this.value)"></select>
+      <button class="btn-ghost" onclick="showTafsirMenu()">📜</button>
+    </div>
+
+    <div class="parchment" id="parchment">
+      <div class="ornament-top">✦ ❁ ✦</div>
+      <h3 id="surahArabicName">—</h3>
+      <div class="sub" id="surahSub">Загрузка...</div>
+      <div id="ayahContainer"><div class="spinner"></div></div>
+    </div>
+
+    <div class="audio-strip">
+      <button class="play-round" id="readPlayBtn" onclick="toggleReadAudio()">▶</button>
+      <span class="time" id="readTime">0:00</span>
+      <div class="progress-line"><div id="readProgress"></div></div>
+    </div>
+  </section>
+
+  <!-- ЧТЕЦЫ -->
+  <section class="screen" id="screen-reciters">
+    <div class="top-bar">
+      <button class="back-btn" onclick="switchScreen('home')">‹</button>
+      <h2>Чтецы Корана</h2>
+    </div>
+    <div class="reciter-list" id="reciterList"></div>
+    <div id="surahAudioGrid" class="surah-audio-grid"></div>
+  </section>
+
+  <!-- ИЗБРАННЫЕ -->
+  <section class="screen" id="screen-favorites">
+    <div class="top-bar">
+      <button class="back-btn" onclick="switchScreen('home')">‹</button>
+      <h2>Избранные</h2>
+    </div>
+    <div class="fav-list" id="favList"></div>
+  </section>
+
+  <!-- ЗАУЧИВАНИЕ -->
+  <section class="screen" id="screen-hifz">
+    <div class="top-bar">
+      <button class="back-btn" onclick="switchScreen('home')">‹</button>
+      <h2>Заучивание</h2>
+    </div>
+    <div class="hifz-wrap">
+      <div class="hifz-card">
+        <div class="goal-head">
+          <div class="goal-icon">📖</div>
+          <div class="goal-text"><b>Выберите суру</b><span>Для заучивания</span></div>
+        </div>
+        <select id="hifzSurahSelect" class="surah-select" style="width:100%;max-width:100%;margin-top:8px;" onchange="startHifzSurah()"></select>
+      </div>
+      <div class="hifz-card">
+        <div class="goal-head">
+          <div class="goal-icon">🔁</div>
+          <div class="goal-text"><b>Количество повторений</b><span>На каждый аят</span></div>
+        </div>
+        <div class="setting-row">
+          <span>Повторений</span>
+          <div class="counter">
+            <button onclick="changeRepeatCount(-1)">−</button>
+            <span id="repeatCount">3</span>
+            <button onclick="changeRepeatCount(1)">+</button>
+          </div>
+        </div>
+        <button class="btn-primary" style="margin:10px 0 0;width:100%;" onclick="startHifz()">Начать заучивание ▶</button>
+      </div>
+      <div id="hifzArea"></div>
+    </div>
+  </section>
+
+  <!-- ПРОГРЕСС -->
+  <section class="screen" id="screen-progress">
+    <div class="top-bar">
+      <button class="back-btn" onclick="switchScreen('home')">‹</button>
+      <h2>Ваш прогресс</h2>
+    </div>
+    <div class="progress-wrap">
+      <div class="stat-card">
+        <div class="ring" id="ring"><span id="ringPct">0%</span></div>
+        <div class="stat-info">
+          <div class="label">Общий прогресс (Коран)</div>
+          <div class="big"><span id="learnedAyahs">0</span> <span style="font-size:13px;font-weight:400;color:var(--muted);">аятов</span></div>
+          <div class="sub">Выучено из 6236</div>
+        </div>
+      </div>
+      <div class="goal-card">
+        <div class="title">🎯 Ежедневная цель</div>
+        <div class="progress-bar"><div id="dailyBar" style="width:0%;background:linear-gradient(90deg,#3a9d5c,#6fcf8a);"></div></div>
+        <div class="status"><span>Выполнено: <span id="dailyPct">0%</span></span><b id="dailyCheck"></b></div>
+      </div>
+      <div class="goal-card">
+        <div class="title" style="margin-bottom:12px;">📊 Статистика</div>
+        <div class="stat-list">
+          <div class="stat-row"><div class="left"><span class="ic">🔥</span><span>Дней подряд</span></div><span class="val" id="streakDays">0</span></div>
+          <div class="stat-row"><div class="left"><span class="ic">🔁</span><span>Всего повторений</span></div><span class="val" id="totalRepeats">0</span></div>
+          <div class="stat-row"><div class="left"><span class="ic">⭐</span><span>Любимая сура</span></div><span class="val" id="favSurahStat">—</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОФИЛЬ -->
+  <section class="screen" id="screen-profile">
+    <div class="top-bar">
+      <button class="back-btn" onclick="switchScreen('home')">‹</button>
+      <h2>Профиль</h2>
+    </div>
+    <div class="profile-wrap">
+      <div class="profile-card" id="profileCard">
+        <div class="profile-avatar">👤</div>
+        <div class="profile-name" id="profileName">Гость</div>
+        <div class="profile-status" id="profileStatus">Войдите, чтобы сохранять прогресс</div>
+        <div class="profile-form" id="profileForm">
+          <input type="text" id="regName" placeholder="Ваше имя">
+          <input type="password" id="regPin" placeholder="PIN-код (4 цифры)" maxlength="4">
+          <button onclick="registerUser()">Создать аккаунт</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-screen="home" onclick="switchScreen('home')"><span class="nav-icon">🏠</span><span>Главная</span></button>
+  <button class="nav-item" data-screen="reader" onclick="openReader(1)"><span class="nav-icon">📖</span><span>Коран</span></button>
+  <button class="nav-item" data-screen="progress" onclick="switchScreen('progress')"><span class="nav-icon">📊</span><span>Прогресс</span></button>
+  <button class="nav-item" data-screen="profile" onclick="switchScreen('profile')"><span class="nav-icon">👤</span><span>Профиль</span></button>
+</nav>
+
+<div class="global-player" id="globalPlayer">
+  <span class="gp-icon">🔊</span>
+  <div class="gp-info">
+    <div class="gp-title" id="gpTitle">—</div>
+    <div class="gp-sub" id="gpSub">—</div>
+  </div>
+  <button id="gpPauseBtn" onclick="toggleGlobalAudio()">⏸</button>
+  <button onclick="stopGlobalAudio()">✕</button>
+</div>
+
+<script>
+/* =========================================================
+   iQra — Полная версия (без приветствия)
+   ========================================================= */
+const ALC = "https://api.alquran.cloud/v1";
+const TRANSLATION = "ru.kuliev";
+
+const RECITERS = [
+  {id:"ar.alafasy", name:"Мишари Рашид Аль-Афаси", country:"Кувейт", emoji:"🕌"},
+  {id:"ar.husary", name:"Махмуд Халиль Аль-Хусари", country:"Египет", emoji:"🕌"},
+  {id:"ar.minshawi", name:"Мухаммад Сиддик Аль-Миншави", country:"Египет", emoji:"🕌"},
+  {id:"ar.sudais", name:"Абдуррахман Ас-Судайс", country:"Саудовская Аравия", emoji:"🕌"},
+  {id:"ar.shuraim", name:"Сауд Аш-Шурайм", country:"Саудовская Аравия", emoji:"🕌"},
+  {id:"ar.abdulbasit", name:"Абдул Басит Абдул Самад", country:"Египет", emoji:"🕌"},
+  {id:"ar.ajamy", name:"Ахмад ибн Али Аль-Аджми", country:"Саудовская Аравия", emoji:"🕌"},
+  {id:"ar.muhammadayoub", name:"Мухаммад Айюб", country:"Саудовская Аравия", emoji:"🕌"},
+  {id:"ar.hudhaify", name:"Али Аль-Хузайфи", country:"Саудовская Аравия", emoji:"🕌"},
+  {id:"ar.muhammadjibreel", name:"Мухаммад Джибриль", country:"Египет", emoji:"🕌"}
+];
+
+const TAFSIRS = [
+  {id:"ru-tafsir-ibne-kahtir", name:"Тафсир Ибн Касира"},
+  {id:"ru-tafseer-al-saddi", name:"Тафсир Асада"},
+  {id:"russian-mokhtasar", name:"Аль-Муктасар"}
+];
+
+let surahsCache = [];
+let currentSurah = 1;
+let currentAudio = null;
+let currentReciterId = RECITERS[0].id;
+let hifzRepeatCount = 3;
+let currentAyahs = [];
+let currentTafsirId = TAFSIRS[0].id;
+
+/* ---------- Прогресс (начинается с 0) ---------- */
+function getProgress(){
+  return JSON.parse(localStorage.getItem('iqraProgress') || '{"learned":0,"repeats":0,"streak":0,"favorites":[],"learnedList":[]}');
+}
+function saveProgress(p){
+  localStorage.setItem('iqraProgress', JSON.stringify(p));
+  updateProgressUI();
+}
+function updateProgressUI(){
+  const p = getProgress();
+  const total = 6236;
+  const pct = Math.min(100, Math.round((p.learned / total) * 100));
+  const ring = document.getElementById('ring');
+  if (ring){
+    ring.style.setProperty('--ring-pct', pct + '%');
+    document.getElementById('ringPct').textContent = pct + '%';
+  }
+  document.getElementById('learnedAyahs').textContent = p.learned;
+  document.getElementById('streakDays').textContent = p.streak;
+  document.getElementById('totalRepeats').textContent = p.repeats;
+
+  const dailyPct = Math.min(100, Math.round((p.repeats % 5) / 5 * 100));
+  document.getElementById('dailyBar').style.width = dailyPct + '%';
+  document.getElementById('dailyPct').textContent = dailyPct + '%';
+  document.getElementById('dailyCheck').textContent = dailyPct >= 100 ? '✔' : '';
+
+  const favCount = {};
+  (p.favorites || []).forEach(f => { favCount[f.surah] = (favCount[f.surah]||0)+1; });
+  let favSurah = '—', max = 0;
+  for (const k in favCount){ if (favCount[k] > max){ max = favCount[k]; favSurah = 'Сура ' + k; } }
+  document.getElementById('favSurahStat').textContent = favSurah;
+}
+
+/* ---------- Фото ---------- */
+function handlePhoto(e){
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    localStorage.setItem('iqraPhoto', ev.target.result);
+    applyPhoto(ev.target.result);
+  };
+  reader.readAsDataURL(file);
+}
+function applyPhoto(url){
+  const el = document.getElementById('userPhoto');
+  if (el){ el.style.backgroundImage = `url('${url}')`; el.textContent = ''; }
+}
+
+/* ---------- Навигация ---------- */
+function switchScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b => {
+    b.classList.toggle('active', b.dataset.screen === id);
+  });
+  window.scrollTo({top:0, behavior:'instant'});
+  if (id === 'reciters') renderReciters();
+  if (id === 'progress') updateProgressUI();
+  if (id === 'favorites') renderFavorites();
+}
+
+/* ---------- Загрузка сур ---------- */
+async function loadSurahs(){
+  try{
+    const r = await fetch(`${ALC}/surah`);
+    const j = await r.json();
+    if (j && j.data){
+      surahsCache = j.data;
+      const sel = document.getElementById('surahSelect');
+      sel.innerHTML = surahsCache.map(s =>
+        `<option value="${s.number}">${s.number}. ${s.englishName}</option>`
+      ).join('');
+      const hifzSel = document.getElementById('hifzSurahSelect');
+      hifzSel.innerHTML = surahsCache.map(s =>
+        `<option value="${s.number}">${s.number}. ${s.englishName}</option>`
+      ).join('');
+    }
+  }catch(e){ console.warn(e); }
+}
+
+/* ---------- Чтение суры ---------- */
+async function openReader(num){
+  num = parseInt(num) || 1;
+  currentSurah = num;
+  switchScreen('reader');
+  document.getElementById('surahSelect').value = num;
+
+  const container = document.getElementById('ayahContainer');
+  container.innerHTML = '<div class="spinner"></div>';
+  document.getElementById('surahSub').textContent = 'Загрузка...';
+
+  try{
+    const [arabicR, transR] = await Promise.all([
+      fetch(`${ALC}/surah/${num}/quran-uthmani`),
+      fetch(`${ALC}/surah/${num}/${TRANSLATION}`)
+    ]);
+    const arabicJ = await arabicR.json();
+    const transJ = await transR.json();
+
+    if (!arabicJ || !arabicJ.data){
+      container.innerHTML = '<div class="empty">Ошибка загрузки. Проверьте интернет.</div>';
+      return;
+    }
+
+    const surah = arabicJ.data;
+    currentAyahs = surah.ayahs.map((a, i) => ({
+      n: a.numberInSurah,
+      ar: a.text,
+      ru: transJ.data && transJ.data.ayahs[i] ? transJ.data.ayahs[i].text : ''
+    }));
+
+    document.getElementById('readerTitle').textContent = `Сура ${surah.englishName}`;
+    document.getElementById('surahArabicName').textContent = surah.name;
+    document.getElementById('surahSub').textContent =
+      `Сура ${surah.englishName} · ${surah.numberOfAyahs} аятов · ${surah.revelationType === 'Meccan' ? 'Мекканская' : 'Мединская'}`;
+
+    const p = getProgress();
+    const learnedList = p.learnedList || [];
+    container.innerHTML = currentAyahs.map(a => {
+      const isLearned = learnedList.includes(num + ':' + a.n);
+      const isFav = (p.favorites || []).some(f => f.surah === num && f.ayah === a.n);
+      return `
+        <div class="ayah-read" data-n="${a.n}">
+          <span class="num">${a.n}</span>
+          <div style="flex:1;">
+            <div class="text">${a.ar}</div>
+            <div class="ayah-actions">
+              <button class="act-btn" onclick="playAyah(${num}, ${a.n})">🔊</button>
+              <button class="act-btn ${isFav?'fav':''}" onclick="toggleFavAyah(${num}, ${a.n})">${isFav?'⭐':'☆'}</button>
+              <button class="act-btn ${isLearned?'learned':''}" onclick="markLearned(${num}, ${a.n}); this.classList.add('learned'); this.textContent='✓ Выучено';">${isLearned?'✓':'✓ Заучить'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+  }catch(e){
+    container.innerHTML = '<div class="empty">Ошибка загрузки. Проверьте интернет.</div>';
+  }
+}
+
+/* ---------- Тафсир ---------- */
+function showTafsirMenu(){
+  const choice = prompt(`Выберите тафсир (введите номер):\n1. ${TAFSIRS[0].name}\n2. ${TAFSIRS[1].name}\n3. ${TAFSIRS[2].name}`, "1");
+  if (choice){
+    const idx = parseInt(choice) - 1;
+    if (idx >= 0 && idx < TAFSIRS.length){
+      currentTafsirId = TAFSIRS[idx].id;
+      loadTafsirForAyah();
+    }
+  }
+}
+
+async function loadTafsirForAyah(){
+  try{
+    const r = await fetch(`https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/${currentTafsirId}/${currentSurah}.json`);
+    const j = await r.json();
+    if (!j) return;
+    document.querySelectorAll('.ayah-read').forEach(el => {
+      const n = el.dataset.n;
+      const t = j[n];
+      if (t){
+        const box = document.createElement('div');
+        box.className = 'tafsir-box';
+        box.innerHTML = `<strong>${TAFSIRS.find(x=>x.id===currentTafsirId)?.name || 'Тафсир'}:</strong> ${t}`;
+        el.querySelector('div').appendChild(box);
+      }
+    });
+  }catch(e){ console.warn(e); }
+}
+
+/* ---------- Аудио ---------- */
+function playAyah(surah, ayah){
+  const url = `https://cdn.islamic.network/quran/audio/128/${currentReciterId}/${surah}:${ayah}.mp3`;
+  startAudio(url, `Аят ${surah}:${ayah}`, currentReciterId);
+}
+
+function toggleReadAudio(){
+  const btn = document.getElementById('readPlayBtn');
+  if (currentAudio && !currentAudio.paused){
+    currentAudio.pause();
+    btn.textContent = '▶';
+    return;
+  }
+  const url = `https://cdn.islamic.network/quran/audio-surah/128/${currentReciterId}/${currentSurah}.mp3`;
+  startAudio(url, `Сура ${currentSurah}`, currentReciterId);
+  btn.textContent = '⏸';
+}
+
+function startAudio(url, title, reciterId){
+  stopGlobalAudio();
+  currentAudio = new Audio(url);
+  currentAudio.play().catch(()=>alert('Не удалось воспроизвести аудио. Проверьте интернет.'));
+  const reciterName = RECITERS.find(r => r.id === reciterId)?.name || 'Чтец';
+  document.getElementById('gpTitle').textContent = title;
+  document.getElementById('gpSub').textContent = reciterName;
+  document.getElementById('globalPlayer').classList.add('show');
+  document.getElementById('gpPauseBtn').textContent = '⏸';
+  currentAudio.onended = () => { stopGlobalAudio(); };
+}
+
+function toggleGlobalAudio(){
+  if (!currentAudio) return;
+  if (currentAudio.paused){
+    currentAudio.play();
+    document.getElementById('gpPauseBtn').textContent = '⏸';
+  } else {
+    currentAudio.pause();
+    document.getElementById('gpPauseBtn').textContent = '▶';
+  }
+}
+function stopGlobalAudio(){
+  if (currentAudio){ currentAudio.pause(); currentAudio = null; }
+  document.getElementById('globalPlayer').classList.remove('show');
+  const btn = document.getElementById('readPlayBtn');
+  if (btn) btn.textContent = '▶';
+}
+
+/* ---------- Чтецы ---------- */
+function renderReciters(){
+  const list = document.getElementById('reciterList');
+  list.innerHTML = RECITERS.map(r => `
+    <div class="reciter ${r.id===currentReciterId?'active':''}" data-id="${r.id}">
+      <div class="avatar">${r.emoji}</div>
+      <div class="info">
+        <div class="name">${r.name}</div>
+        <div class="country">${r.country}</div>
+      </div>
+      <button class="play-btn">▶</button>
+    </div>
+  `).join('');
+
+  list.querySelectorAll('.reciter').forEach(el => {
+    el.addEventListener('click', () => {
+      currentReciterId = el.dataset.id;
+      document.querySelectorAll('.reciter').forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      renderSurahAudioGrid();
+    });
+  });
+
+  renderSurahAudioGrid();
+}
+
+function renderSurahAudioGrid(){
+  const grid = document.getElementById('surahAudioGrid');
+  if (!surahsCache.length) return;
+  grid.innerHTML = surahsCache.map(s => `
+    <div class="surah-audio-item" onclick="playSurahAudio(${s.number})">
+      <div class="num">${s.number}</div>
+      <div class="name">${s.englishName}</div>
+    </div>
+  `).join('');
+}
+
+function playSurahAudio(num){
+  const url = `https://cdn.islamic.network/quran/audio-surah/128/${currentReciterId}/${num}.mp3`;
+  startAudio(url, `Сура ${num}`, currentReciterId);
+}
+
+/* ---------- Избранные ---------- */
+function toggleFavAyah(surah, ayah){
+  const p = getProgress();
+  p.favorites = p.favorites || [];
+  const idx = p.favorites.findIndex(f => f.surah === surah && f.ayah === ayah);
+  if (idx >= 0){
+    p.favorites.splice(idx, 1);
+  } else {
+    const a = currentAyahs.find(x => x.n === ayah);
+    p.favorites.push({surah, ayah, text: a ? a.ar : '', trans: a ? a.ru : ''});
+  }
+  saveProgress(p);
+  renderFavorites();
+  if (currentSurah === surah) openReader(surah);
+}
+
+function renderFavorites(){
+  const p = getProgress();
+  const list = document.getElementById('favList');
+  if (!p.favorites || !p.favorites.length){
+    list.innerHTML = '<div class="empty">Пока нет избранных аятов. Нажмите ⭐ у аята.</div>';
+    return;
+  }
+  list.innerHTML = p.favorites.map(f => `
+    <div class="fav-card">
+      <div class="fav-head">
+        <div class="fav-num">${f.ayah}</div>
+        <div class="fav-title">Сура ${f.surah}</div>
+        <button class="fav-bookmark" onclick="toggleFavAyah(${f.surah}, ${f.ayah})">🔖</button>
+      </div>
+      <div class="fav-arabic">${f.text || ''}</div>
+      <div class="fav-trans">${f.trans || ''}</div>
+    </div>
+  `).join('');
+}
+
+/* ---------- Заучивание ---------- */
+function changeRepeatCount(delta){
+  hifzRepeatCount = Math.max(1, hifzRepeatCount + delta);
+  document.getElementById('repeatCount').textContent = hifzRepeatCount;
+}
+
+let hifzCurrentAyah = 0;
+let hifzRepeatsDone = 0;
+
+async function startHifzSurah(){
+  const num = parseInt(document.getElementById('hifzSurahSelect').value);
+  currentSurah = num;
+  await openReader(num);
+  hifzCurrentAyah = 0;
+  hifzRepeatsDone = 0;
+  document.getElementById('hifzArea').innerHTML = '';
+}
+
+async function startHifz(){
+  const num = parseInt(document.getElementById('hifzSurahSelect').value);
+  currentSurah = num;
+  await openReader(num);
+  hifzCurrentAyah = 0;
+  hifzRepeatsDone = 0;
+  renderHifzAyah();
+}
+
+function renderHifzAyah(){
+  const area = document.getElementById('hifzArea');
+  if (!currentAyahs.length || hifzCurrentAyah >= currentAyahs.length){
+    area.innerHTML = '<div class="empty">Сура завершена! 🎉</div>';
+    return;
+  }
+  const a = currentAyahs[hifzCurrentAyah];
+  area.innerHTML = `
+    <div class="hifz-card">
+      <div style="font-family:'Amiri',serif;font-size:26px;direction:rtl;text-align:right;color:var(--cream);line-height:2;margin-bottom:12px;">${a.ar}</div>
+      <div class="progress-bar"><div style="width:${(hifzRepeatsDone/hifzRepeatCount)*100}%"></div></div>
+      <div class="progress-label"><span>Повторено: ${hifzRepeatsDone} / ${hifzRepeatCount}</span><span>Аят ${a.n}</span></div>
+      <button class="btn-primary" style="margin:12px 0 0;width:100%;" onclick="repeatHifzAyah()">Повторил ✓</button>
+    </div>
+  `;
+}
+
+function repeatHifzAyah(){
+  hifzRepeatsDone++;
+  if (hifzRepeatsDone >= hifzRepeatCount){
+    markLearned(currentSurah, currentAyahs[hifzCurrentAyah].n);
+    hifzCurrentAyah++;
+    hifzRepeatsDone = 0;
+  }
+  renderHifzAyah();
+}
+
+function markLearned(surah, ayah){
+  const p = getProgress();
+  if (!p.learnedList) p.learnedList = [];
+  const key = surah + ':' + ayah;
+  if (!p.learnedList.includes(key)){
+    p.learnedList.push(key);
+    p.learned++;
+    p.repeats++;
+    saveProgress(p);
+  }
+}
+
+/* ---------- Профиль ---------- */
+function registerUser(){
+  const name = document.getElementById('regName').value.trim();
+  const pin = document.getElementById('regPin').value.trim();
+  if (!name || pin.length < 4){ alert('Введите имя и PIN из 4 цифр'); return; }
+  localStorage.setItem('iqraUser', JSON.stringify({name, pin}));
+  document.getElementById('profileName').textContent = name;
+  document.getElementById('profileStatus').textContent = 'Аккаунт создан ✓';
+  document.getElementById('profileForm').style.display = 'none';
+  alert('Аккаунт создан!');
+}
+
+/* ---------- Старт ---------- */
+async function init(){
+  await loadSurahs();
+  renderReciters();
+  renderFavorites();
+  updateProgressUI();
+
+  const savedPhoto = localStorage.getItem('iqraPhoto');
+  if (savedPhoto) applyPhoto(savedPhoto);
+
+  const user = JSON.parse(localStorage.getItem('iqraUser') || 'null');
+  if (user){
+    document.getElementById('profileName').textContent = user.name;
+    document.getElementById('profileStatus').textContent = 'Вы вошли ✓';
+    document.getElementById('profileForm').style.display = 'none';
+  }
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
